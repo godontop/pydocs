@@ -1470,6 +1470,26 @@ True
 >>> ("spam "  "eggs") == "spam eggs"
 True
 ```
+<br>
+
+*class* **str**(*object=''*)  
+*class* **str**(*object=b''*, *encoding='utf-8'*, *errors='strict'*)
+
+返回 [string](https://docs.python.org/3.6/glossary.html#term-string) 版本的 *object*。如果未提供 *object*，则返回空字符串。否则，`str()` 的行为取决于是否给出了 *encoding* 或 *errors*，如下所示。
+
+如果既未给出 *encoding* 也未给出 *errors*，`str(object)` 返回 [`object.__str__()`](https://docs.python.org/3.6/reference/datamodel.html#object.__str__)，即 *object* 的“非正式”或适合打印的字符串表示。对于字符串对象，这就是字符串本身。如果 *object* 没有 [`__str__()`](https://docs.python.org/3.6/reference/datamodel.html#object.__str__) 方法，那么 `str()` 会回退到返回 [`repr(object)`](https://docs.python.org/3.6/library/functions.html#repr)。
+
+如果至少给出了 *encoding* 或 *errors* 中的一个，*object* 应当是一个 [bytes-like object](https://docs.python.org/3.6/glossary.html#term-bytes-like-object)（例如 [`bytes`](https://docs.python.org/3.6/library/stdtypes.html#bytes) 或 [`bytearray`](https://docs.python.org/3.6/library/stdtypes.html#bytearray)）。在这种情况下，如果 *object* 是一个 [`bytes`](https://docs.python.org/3.6/library/stdtypes.html#bytes)（或 [`bytearray`](https://docs.python.org/3.6/library/stdtypes.html#bytearray)）对象，那么 `str(bytes, encoding, errors)` 等价于 [`bytes.decode(encoding, errors)`](https://docs.python.org/3.6/library/stdtypes.html#bytes.decode)。否则，在调用 [`bytes.decode()`](https://docs.python.org/3.6/library/stdtypes.html#bytes.decode) 之前，会先获取缓冲区对象底层的 bytes 对象。有关缓冲区对象的信息，请参阅 [Binary Sequence Types — bytes, bytearray, memoryview](https://docs.python.org/3.6/library/stdtypes.html#binaryseq) 和 [Buffer Protocol](https://docs.python.org/3.6/c-api/buffer.html#bufferobjects)。
+
+在没有 *encoding* 或 *errors* 参数的情况下，将 [`bytes`](https://docs.python.org/3.6/library/stdtypes.html#bytes) 对象传给 [`str()`](https://docs.python.org/3.6/library/stdtypes.html#str)，属于返回非正式字符串表示的第一种情况（另请参阅 Python 的 [`-b`](https://docs.python.org/3.6/using/cmdline.html#cmdoption-b) 命令行选项）。例如：
+
+```python
+>>> str(b'Zoot!')
+"b'Zoot!'"
+```
+
+有关 `str` 类及其方法的更多信息，请参阅下方的 [Text Sequence Type — str](https://docs.python.org/3.6/library/stdtypes.html#text-sequence-type-str) 和 [字符串方法](https://docs.python.org/3.6/library/stdtypes.html#string-methods) 章节。要输出格式化字符串，请参阅 [Formatted string literals](https://docs.python.org/3.6/reference/lexical_analysis.html#f-strings) 和 [Format String Syntax](https://docs.python.org/3.6/library/string.html#formatstrings) 章节。此外，请参阅 [文本处理服务](https://docs.python.org/3.6/library/text.html#stringservices) 章节。
+<br>
 
 #### 字符串方法
 字符串实现了所有[常见的](https://docs.python.org/3.6/library/stdtypes.html#typesseq-common)序列操作，连同下面描述的额外的方法。
@@ -1642,6 +1662,34 @@ str.**split**(*sep=None, maxsplit=-1*)
 
 str.**startswith**(*prefix*[, *start*[, *end*]])  
 如果字符串以指定的 *prefix* 开始则返回 `True`，否则返回 `False`。*prefix* can also be a tuple of prefixes to look for. With optional *start*, test string beginning at that position. With optional *end*, stop comparing string at that position.
+<br>
+
+str.**strip**(*chars=None*, /)  
+返回移除字符串首尾指定字符后的副本。*chars* 参数是一个字符串，指定要移除的字符集合。如果省略或为 `None`，则 *chars* 参数默认移除空白字符。*chars* 参数不是前缀或后缀，而是会移除其值的所有组合：
+
+空白字符由 [`str.isspace()`](https://docs.python.org/3/library/stdtypes.html#str.isspace) 定义。
+
+例如：
+
+```python
+>>> '   spacious   '.strip()
+'spacious'
+>>> 'www.example.com'.strip('cmowz.')
+'example'
+```
+
+字符串最外侧的首尾 *chars* 参数值会被移除。字符会从开头端不断移除，直到遇到一个不包含在 *chars* 字符集合中的字符串字符为止。结尾端也会执行类似的操作。
+
+例如：
+
+```python
+>>> comment_string = '#....... Section 3.2.1 Issue #32 .......'
+>>> comment_string.strip('.#! ')
+'Section 3.2.1 Issue #32'
+```
+
+另请参阅 [`rstrip()`](https://docs.python.org/3/library/stdtypes.html#str.rstrip)。
+<br>
 
 str.**title()**  
 返回字符串的首字母大写版本，其中单词以大写字符开头，其余字符为小写。  
