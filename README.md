@@ -1489,7 +1489,7 @@ True
 ```
 
 有关 `str` 类及其方法的更多信息，请参阅下方的 [Text Sequence Type — str](https://docs.python.org/3.6/library/stdtypes.html#text-sequence-type-str) 和 [字符串方法](https://docs.python.org/3.6/library/stdtypes.html#string-methods) 章节。要输出格式化字符串，请参阅 [Formatted string literals](https://docs.python.org/3.6/reference/lexical_analysis.html#f-strings) 和 [Format String Syntax](https://docs.python.org/3.6/library/string.html#formatstrings) 章节。此外，请参阅 [文本处理服务](https://docs.python.org/3.6/library/text.html#stringservices) 章节。
-<br>
+<br><br>
 
 #### 字符串方法
 字符串实现了所有[常见的](https://docs.python.org/3.6/library/stdtypes.html#typesseq-common)序列操作，连同下面描述的额外的方法。
@@ -1662,7 +1662,7 @@ str.**split**(*sep=None, maxsplit=-1*)
 
 str.**startswith**(*prefix*[, *start*[, *end*]])  
 如果字符串以指定的 *prefix* 开始则返回 `True`，否则返回 `False`。*prefix* can also be a tuple of prefixes to look for. With optional *start*, test string beginning at that position. With optional *end*, stop comparing string at that position.
-<br>
+<br><br>
 
 str.**strip**(*chars=None*, /)  
 返回移除字符串首尾指定字符后的副本。*chars* 参数是一个字符串，指定要移除的字符集合。如果省略或为 `None`，则 *chars* 参数默认移除空白字符。*chars* 参数不是前缀或后缀，而是会移除其值的所有组合：
@@ -1689,7 +1689,7 @@ str.**strip**(*chars=None*, /)
 ```
 
 另请参阅 [`rstrip()`](https://docs.python.org/3/library/stdtypes.html#str.rstrip)。
-<br>
+<br><br>
 
 str.**title()**  
 返回字符串的首字母大写版本，其中单词以大写字符开头，其余字符为小写。  
@@ -4571,7 +4571,7 @@ io.**open(**_file, mode='r', buffering=-1, encoding=None, errors=None, newline=N
 包含标准IO流：[sys.stdin](https://docs.python.org/3/library/sys.html#sys.stdin)，[sys.stdout](https://docs.python.org/3/library/sys.html#sys.stdout)，和 [sys.stderr](https://docs.python.org/3/library/sys.html#sys.stderr)。
 
 #### 类层次结构
-![class hierarchy](/img/tpsl_16_2_3_class_hierarchy.png)
+![class hierarchy](img/tpsl_16_2_3_class_hierarchy.png)
 
 下表总结了 [io](https://docs.python.org/3/library/io.html#module-io) 模块提供的抽象基类：  
 
@@ -12520,7 +12520,7 @@ end
 ```
 
 输出： 
-png: ![Image](/img/viewport_default_1024_768.png) (png, 1024x768)
+png: ![Image](img/viewport_default_1024_768.png) (png, 1024x768)
 cw: 1024
 height: 768
 msg: "scrollWidth=1024 clientWidth=1024"
@@ -12545,7 +12545,7 @@ end
 ```
 
 输出： 
-png: ![Image](/img/viewport_1366_768.png) (png, 1366x768)
+png: ![Image](img/viewport_1366_768.png) (png, 1366x768)
 cw: 1366
 msg: "scrollWidth=1024 clientWidth=1024"
 sw: 1366
