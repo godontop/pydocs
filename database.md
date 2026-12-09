@@ -1608,7 +1608,7 @@ mysql> OPTIMIZE TABLE foo;
 
 当在 InnoDB 表中删除了大量数据后，使用 OPTIMIZE TABLE *tab_name* 会大大减小相应 .ibd 文件的大小。  
 
-![optimize table tab_name](./img/optimize-table-tab_name.png)  
+![optimize table tab_name](img/optimize-table-tab_name.png)  
 
 ```sql
 mysql> system ls -lh SMS_MESSAGE_TASK_HISTORY.ibd
