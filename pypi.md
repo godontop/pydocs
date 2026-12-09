@@ -69,8 +69,8 @@
     * [wand](#wand)
 
 
-## PyPI
-### aiohttp
+# PyPI
+## aiohttp
 用于 [asyncio](https://aiohttp.readthedocs.io/en/stable/glossary.html#term-asyncio) 和 Python 的异步 HTTP 客户端/服务器。  
 
 官方文档：[https://aiohttp.readthedocs.io/en/stable/](https://aiohttp.readthedocs.io/en/stable/)  
@@ -329,7 +329,7 @@ print(chardet.detect(page.read()))
 {'encoding': 'ISO-8859-1', 'confidence': 0.73, 'language': ''}
 ```
 
-# cssselect
+## cssselect
 cssselect: 适用于Python的CSS选择器  
 [https://cssselect.readthedocs.io/en/latest/](https://cssselect.readthedocs.io/en/latest/)
 
@@ -571,7 +571,7 @@ import matplotlib.pyplot as plt
 >>>
 ```
 
-![简单的折线图](./img/simple_matplotlib_1.png)  
+![简单的折线图](img/simple_matplotlib_1.png)  
 
 ### matplotlib.pyplot.plot
 Plot y versus x as lines and/or markers.
@@ -2206,7 +2206,7 @@ True
 0  601728.SH  中国电信     6204.72      1453.1           0            20210819  303.1684万
 ```
 
-![默认设置](./img/display.unicode.east_asian_width-1.png)  
+![默认设置](img/display.unicode.east_asian_width-1.png)  
 
 启用 **display.unicode.east_asian_width** 允许 pandas 检查每个字符的“东亚宽度”属性。通过将此选项设置为 True，可以正确对齐这些字符。但是，这将导致比标准 **len** 函数更长的渲染时间。  
 
@@ -2217,7 +2217,23 @@ True
 0  601728.SH  中国电信              6204.72               1453.1                   0                     20210819  303.1684万
 ```
 
-![display.unicode.east_asian_width-with-True](./img/display.unicode.east_asian_width-2.png)  
+![display.unicode.east_asian_width-with-True](img/display.unicode.east_asian_width-2.png)  
+
+```py
+>>> df2 = pd.DataFrame({"sku": ['A', 'B', 'D'], '成本': [10, '重发', 30], '运费': [np.nan, np.nan, 10], 'total': [np.nan, np.nan, 40]})
+>>> df2
+  sku  成本    运费  total
+0   A  10   NaN    NaN
+1   B  重发   NaN    NaN
+2   D  30  10.0   40.0
+>>> pd.options.display.unicode.east_asian_width = True
+>>> df2
+  sku  成本  运费  total
+0   A    10   NaN    NaN
+1   B  重发   NaN    NaN
+2   D    30  10.0   40.0
+>>>
+```
 
 参考链接：  
 [https://pandas.pydata.org/docs/user_guide/options.html](https://pandas.pydata.org/docs/user_guide/options.html)  
